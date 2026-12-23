@@ -62,5 +62,5 @@ export const profile: Profile = {
     ],
   },
   // Replace with the final domain after deploying to Vercel.
-  siteUrl: "https://portfolio.example.com",
+  siteUrl: "https://halvren.my.id",
 };
