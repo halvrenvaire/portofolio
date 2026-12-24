@@ -23,10 +23,8 @@ export const projects: Project[] = [
     cover: { src: "/images/projects/amiga-robot-admin/cover.jpg", alt: "AMIGA Robot Admin: dashboard antrean invoice dan layar ekstraksi AI" },
     coverVariant: "invoice",
     featured: true,
-    links: [
-      { label: "Repositori GitHub", href: "https://github.com/halvrenvaire/AMIGA-ADMIN-ROBOT-TIM11-", kind: "repo" },
-    ],
-    source: "https://github.com/halvrenvaire/AMIGA-ADMIN-ROBOT-TIM11-",
+    // Demo dan repositori milik perusahaan AMIGA, jadi tidak ditampilkan.
+    links: [],
     caseStudy: {
       overview: [
         "AMIGA Robot Admin adalah dashboard untuk AMIGA, perusahaan yang bergerak di bidang back office keuangan. Tim 11 membangunnya sebagai proof of concept untuk MAIN Hackathon 2026 dengan memanfaatkan layanan AWS.",

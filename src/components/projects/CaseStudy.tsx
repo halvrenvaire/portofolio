@@ -168,24 +168,25 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
         ),
     },
-    {
-      id: "links",
-      title: "Demo & repositori",
-      render: () =>
-        project.links.length ? (
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {project.links.map((l, i) => (
-              <ButtonLink key={l.href} href={l.href} variant={i === 0 ? "primary" : "secondary"} className="w-full sm:w-auto">
-                {l.kind === "repo" ? <GithubIcon className="size-4" /> : null}
-                {l.label}
-                <ArrowUpRight aria-hidden className="size-4" />
-              </ButtonLink>
-            ))}
-          </div>
-        ) : (
-          <Content value="[Add live demo and repository links when available.]" as="p" />
-        ),
-    },
+    ...(project.links.length
+      ? [
+          {
+            id: "links",
+            title: "Demo & repositori",
+            render: () => (
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                {project.links.map((l, i) => (
+                  <ButtonLink key={l.href} href={l.href} variant={i === 0 ? "primary" : "secondary"} className="w-full sm:w-auto">
+                    {l.kind === "repo" ? <GithubIcon className="size-4" /> : null}
+                    {l.label}
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </ButtonLink>
+                ))}
+              </div>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
