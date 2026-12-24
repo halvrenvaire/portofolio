@@ -115,26 +115,18 @@
   animation: holo-scan 9s linear infinite;
 }
 @keyframes holo-scan { to { background-position: 0 200px; } }
-.holo-beam {
-  --beam-x: 50%;
+.holo-stage {
   background:
-    radial-gradient(ellipse 38% 8% at var(--beam-x) 100%, rgb(140 200 255 / 0.6), transparent 70%),
-    radial-gradient(ellipse 34% 100% at var(--beam-x) 100%, rgb(57 140 230 / 0.28), transparent 72%);
-  mix-blend-mode: screen;
-  animation: holo-beam 5.5s ease-in-out infinite;
-}
-@media (min-width: 64rem) {
-  .holo-beam { --beam-x: 58%; }
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgb(57 118 185 / 0.35), transparent 70%),
+    linear-gradient(rgb(91 147 209 / 0.08) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(91 147 209 / 0.08) 1px, transparent 1px) 0 0 / 48px 48px,
+    #0b1730;
 }
 /* The wave sweep steps aside while the full hologram is shown */
 .hero-scanwave { transition: opacity 0.5s; }
 .hero-reveal-frame[data-tech] .hero-scanwave { opacity: 0; }
-@keyframes holo-beam {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .holo-float, .holo-scanlines, .holo-beam { animation: none; }
+  .holo-float, .holo-scanlines { animation: none; }
 }
 @keyframes caret {
   0%, 100% { opacity: 1; }

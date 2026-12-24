@@ -9,6 +9,11 @@ import { StandInPhoto, StandInTech } from "./HeroStandIns";
 
 const SPOT = 150; // spotlight radius in px
 const SIZES = "(min-width: 1024px) 40vw, 26rem";
+/**
+ * Box for the floating figure and its projector base: the full frame height at
+ * the images' own aspect ratio, so nothing (feet, rings) is cropped off.
+ */
+const HOLO_BOX = "absolute top-[4%] h-[78%] left-1/2 lg:top-0 lg:h-[88%] aspect-[831/1248] -translate-x-1/2 lg:left-[56%]";
 
 /**
  * Interactive hero visual:
@@ -127,6 +132,17 @@ export function HeroReveal({
         )}
       </div>
 
+      {/* 2b. Mirror: inside the circle, areas the wave already turned into hologram show the photo */}
+      <div aria-hidden className="hero-wave-holo absolute inset-0 overflow-hidden" style={{ clipPath: "inset(100% 0 0 0)" }}>
+        <div className="hero-reveal-mask absolute inset-0">
+          {visual.photo ? (
+            <Image src={visual.photo.src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition }} />
+          ) : (
+            <StandInPhoto />
+          )}
+        </div>
+      </div>
+
       {/* 3. Hologram / tech image (Tech mode) */}
       <div
         aria-hidden
@@ -135,21 +151,41 @@ export function HeroReveal({
           tech ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0",
         )}
       >
-        {/* Floating hologram: the image bobs gently with a flicker, scanlines and a projector glow */}
-        <div className={cn("absolute inset-0", tech && "holo-float")}>
-          {visual.tech ? (
-            <Image src={visual.tech.src} alt="" fill sizes={sizes} className="scale-[1.06] object-cover" style={{ objectPosition }} />
-          ) : (
-            <StandInTech />
-          )}
-        </div>
+        {visual.figure ? (
+          <>
+            {/* Floating hologram figure over a dark grid stage (its projector base is drawn above the overlay) */}
+            <div className="holo-stage absolute inset-0" />
+            <div className={HOLO_BOX}>
+              <div className={cn("absolute inset-0", tech && "holo-float")}>
+                <Image src={visual.figure.src} alt="" fill sizes={sizes} className="object-contain" />
+              </div>
+            </div>
+          </>
+        ) : visual.tech ? (
+          <Image src={visual.tech.src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition }} />
+        ) : (
+          <StandInTech />
+        )}
         {tech && <div className="holo-scanlines pointer-events-none absolute inset-0" />}
       </div>
 
       {overlay}
 
-      {/* Projector light rising from below, drawn above the blend gradients */}
-      {tech && <div aria-hidden className="holo-beam pointer-events-none absolute inset-x-0 bottom-0 h-3/5" />}
+      {/* Projector base for the floating figure, above the blend gradients so it stays bright */}
+      {visual.figure?.base && (
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out-soft",
+            tech ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <div className={HOLO_BOX}>
+            <Image src={visual.figure.base} alt="" fill sizes={sizes} className="object-contain" />
+          </div>
+        </div>
+      )}
+
 
       {/* Ring tracing the spotlight edge */}
       <span

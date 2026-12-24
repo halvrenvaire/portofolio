@@ -19,6 +19,7 @@ export const profile: Profile = {
   heroVisual: {
     photo: { src: "/images/hero-photo-v2.jpg", alt: "Ishak Halawa sedang bekerja dengan laptop di tangga" },
     tech: { src: "/images/hero-hologram-v3.jpg", alt: "Ilustrasi bergaya teknologi dari potret yang sama, dikelilingi panel kode" },
+    figure: { src: "/images/hero-hologram-figure.png", base: "/images/hero-hologram-base.png" },
     focus: "50% 22%",
   },
   cv: {

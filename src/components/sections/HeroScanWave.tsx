@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * A flowing "sonar" sweep over the hero photo: a band of glowing wavy lines
  * that drifts downward while the waves keep rolling. On one pass the area the
  * wave has crossed turns into the hologram, on the next pass it turns back
- * into the photo. It does this by clipping the `.hero-wave-holo` layer of the
+ * into the photo. It does this by clipping the `.hero-wave-holo` layers of the
  * surrounding `.hero-reveal-frame` to the wave's shape. Hidden when the user prefers reduced motion; pauses off-screen
  * and when the tab is hidden.
  */
@@ -19,7 +19,7 @@ export function HeroScanWave({ className }: { className?: string }) {
     if (!canvas || !ctx) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const holo = canvas.closest(".hero-reveal-frame")?.querySelector<HTMLElement>(".hero-wave-holo") ?? null;
+    const holos = Array.from(canvas.closest(".hero-reveal-frame")?.querySelectorAll<HTMLElement>(".hero-wave-holo") ?? []);
     // Phones and tablets get a lighter mode: 1x canvas resolution and ~30fps redraws.
     // The motion is slow and the lines are thin, so it looks the same for far less work.
     const lite = window.matchMedia("(pointer: coarse), (max-width: 767px)").matches;
@@ -56,7 +56,7 @@ export function HeroScanWave({ className }: { className?: string }) {
       const step = w < 640 ? 12 : 8;
 
       // Even passes uncover the hologram above the wave; odd passes bring the photo back.
-      if (holo) {
+      if (holos.length) {
         const toHolo = Math.floor((now - t0) / CYCLE) % 2 === 0;
         const edge = toHolo ? 0 : h;
         const pts = [`0px ${edge}px`, `${w}px ${edge}px`];
@@ -65,7 +65,8 @@ export function HeroScanWave({ className }: { className?: string }) {
           const x = (w * k) / n;
           pts.push(`${x.toFixed(1)}px ${(baseY + wave(x, t, 0, amp)).toFixed(1)}px`);
         }
-        holo.style.clipPath = `polygon(${pts.join(",")})`;
+        const clip = `polygon(${pts.join(",")})`;
+        for (const el of holos) el.style.clipPath = clip;
       }
 
       ctx.clearRect(0, 0, w, h);

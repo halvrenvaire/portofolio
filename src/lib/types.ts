@@ -34,6 +34,11 @@ export interface Profile {
   heroVisual: {
     photo?: { src: string; alt: string };
     tech?: { src: string; alt: string };
+    /**
+     * Tech mode: the hologram figure on a transparent background (floats) and its
+     * projector base (stays put). Same canvas size and alignment as `photo`.
+     */
+    figure?: { src: string; base?: string };
     /** CSS object-position for both images, e.g. "50% 30%" to keep the face in frame. */
     focus?: string;
   };
