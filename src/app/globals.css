@@ -44,6 +44,65 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Restores the original palette (kept so dark sections stay correct if a tinted theme is added) */
+.theme-base {
+  --color-white: #fff;
+  --color-navy-950: #0b1730;
+  --color-navy-800: #142b4d;
+  --color-navy-700: #1d3a63;
+  --color-cloud: #f3f6fa;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-slate-500: #64748b;
+  --color-steel-500: #3976b9;
+  --color-steel-100: #e3edf8;
+}
+/* Soft glows and a faint grid so the dark sections never read as flat */
+.ambient { position: relative; isolation: isolate; overflow: clip; }
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgb(57 118 185 / 0.32) 1px, transparent 1.6px) 0 0 / 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 45% 55% at var(--dots-x, 92%) 20%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 45% 55% at var(--dots-x, 92%) 20%, #000 10%, transparent 75%);
+}
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: -4rem;
+  z-index: -1;
+  pointer-events: none;
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift { to { transform: translate3d(2.5rem, -1.5rem, 0); } }
+@media (prefers-reduced-motion: reduce) { .ambient::after { animation: none; } }
+.ambient-a { --dots-x: 92%; }
+.ambient-b { --dots-x: 8%; }
+.ambient-a::after {
+  background:
+    radial-gradient(36rem 24rem at 90% 6%, rgb(57 118 185 / 0.17), transparent 70%),
+    radial-gradient(30rem 22rem at 0% 70%, rgb(56 189 248 / 0.13), transparent 70%),
+    radial-gradient(22rem 16rem at 55% 100%, rgb(99 102 241 / 0.07), transparent 70%);
+}
+.ambient-b::after {
+  background:
+    radial-gradient(36rem 24rem at 6% 8%, rgb(57 118 185 / 0.16), transparent 70%),
+    radial-gradient(32rem 24rem at 100% 80%, rgb(56 189 248 / 0.12), transparent 70%),
+    radial-gradient(22rem 16rem at 45% 50%, rgb(99 102 241 / 0.05), transparent 70%);
+}
+/* Big outlined section number and a slowly turning dashed orbit behind headers */
+.section-numeral {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(57 118 185 / 0.24);
+}
+.orbit-spin { animation: orbit-spin 40s linear infinite; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -104,7 +163,7 @@
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal]:not([data-revealed]) .title-mask > * { transform: none; }
 }
-.marquee-outline { color: transparent; -webkit-text-stroke: 1.5px rgb(57 118 185 / 0.55); }
+.marquee-outline { color: transparent; -webkit-text-stroke: 1.5px rgb(57 118 185 / 0.45); }
 
 /* Tech mode: floating hologram */
 .holo-float { animation: holo-float 5.5s ease-in-out infinite, holo-flicker 7s steps(1) infinite; will-change: transform; }

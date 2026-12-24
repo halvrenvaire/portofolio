@@ -45,7 +45,7 @@ export function Splash() {
       role="status"
       aria-live="polite"
       aria-label="Memuat"
-      className="splash fixed inset-0 z-[100] grid place-items-center bg-navy-950 text-white transition-[opacity,transform] duration-[600ms] ease-out-soft data-[leave=true]:pointer-events-none data-[leave=true]:scale-[1.04] data-[leave=true]:opacity-0"
+      className="splash theme-base fixed inset-0 z-[100] grid place-items-center bg-navy-950 text-white transition-[opacity,transform] duration-[600ms] ease-out-soft data-[leave=true]:pointer-events-none data-[leave=true]:scale-[1.04] data-[leave=true]:opacity-0"
       data-leave={state === "leave"}
     >
       <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-60" />

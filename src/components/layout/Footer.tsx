@@ -9,7 +9,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const owner = isPlaceholder(profile.fullName) ? profile.shortName : profile.fullName;
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="ambient ambient-a border-t border-line bg-white">
       <div className="container-page grid gap-10 py-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-5">
           <Logo />

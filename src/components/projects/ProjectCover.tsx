@@ -19,7 +19,7 @@ export function ProjectCover({
   sizes?: string;
 }) {
   return (
-    <div className={cn("relative aspect-[16/10] w-full overflow-hidden bg-navy-950", className)}>
+    <div className={cn("relative aspect-[16/10] w-full overflow-hidden bg-[#0b1730]", className)}>
       {project.cover ? (
         <Image
           src={project.cover.src}

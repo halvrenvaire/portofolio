@@ -7,7 +7,7 @@ import { Parallax } from "@/components/motion/ScrollMotion";
 
 export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="section-y">
+    <section id="projects" aria-labelledby="projects-title" className="ambient ambient-b section-y">
       <div className="container-page">
         <SectionHeader
           index="03"

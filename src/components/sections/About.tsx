@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 export function About() {
   const { about } = profile;
   return (
-    <section id="about" aria-labelledby="about-title" className="section-y border-t border-line">
+    <section id="about" aria-labelledby="about-title" className="ambient ambient-a section-y border-t border-line">
       <div className="container-page">
         <SectionHeader index="01" label="Tentang" title={<span id="about-title">Belajar AI lewat proyek nyata.</span>} />
 

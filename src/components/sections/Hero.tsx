@@ -27,7 +27,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate -mt-[4.5rem] overflow-hidden bg-navy-950 text-white"
+      className="theme-base relative isolate -mt-[4.5rem] overflow-hidden bg-navy-950 text-white"
     >
       {/* Animated node network behind everything */}
       <HeroNetwork className="pointer-events-none absolute inset-0 -z-10 size-full" />

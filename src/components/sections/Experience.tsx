@@ -9,7 +9,7 @@ import { experienceTypeLabel } from "@/lib/labels";
 
 export function Experience() {
   return (
-    <AngledSection id="experience" aria-labelledby="experience-title" className="section-y bg-cloud">
+    <AngledSection id="experience" aria-labelledby="experience-title" className="ambient ambient-b section-y bg-cloud">
       <div className="container-page">
         <SectionHeader
           index="02"

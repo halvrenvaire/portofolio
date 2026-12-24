@@ -8,7 +8,7 @@ import { achievementTypeLabel } from "@/lib/labels";
 
 export function Achievements() {
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="section-y">
+    <section id="achievements" aria-labelledby="achievements-title" className="ambient ambient-a section-y">
       <div className="container-page">
         <SectionHeader
           index="05"

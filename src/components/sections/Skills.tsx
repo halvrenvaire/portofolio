@@ -6,7 +6,7 @@ import { Tag } from "@/components/ui/Tag";
 
 export function Skills() {
   return (
-    <AngledSection id="skills" aria-labelledby="skills-title" className="section-y relative overflow-hidden bg-navy-950 text-white">
+    <AngledSection id="skills" aria-labelledby="skills-title" className="theme-base section-y relative overflow-hidden bg-navy-950 text-white">
       <div aria-hidden className="bg-grid-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <div className="container-page relative">
         <SectionHeader

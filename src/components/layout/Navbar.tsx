@@ -98,6 +98,8 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        // Over the dark hero/skills/contact sections, use the original (untinted) palette.
+        overDark && "theme-base",
         overDark
           ? scrolled
             ? "border-white/10 bg-navy-950/70 backdrop-blur-xl"
