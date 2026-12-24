@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Cpu, MousePointer2 } from "lucide-react";
 import type { Profile } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { HoloPrompt } from "./HoloPrompt";
 import { StandInPhoto, StandInTech } from "./HeroStandIns";
 
 const SPOT = 150; // spotlight radius in px
@@ -158,6 +159,7 @@ export function HeroReveal({
             <div className={HOLO_BOX}>
               <div className={cn("absolute inset-0", tech && "holo-float")}>
                 <Image src={visual.figure.src} alt="" fill sizes={sizes} className="object-contain" />
+                <HoloPrompt active={tech} className="top-[17%] right-[64%] max-w-[9.5rem] lg:top-[23%] lg:right-auto lg:left-[60%] lg:max-w-[15rem]" />
               </div>
             </div>
           </>

@@ -122,6 +122,27 @@
     linear-gradient(90deg, rgb(91 147 209 / 0.08) 1px, transparent 1px) 0 0 / 48px 48px,
     #0b1730;
 }
+.holo-bubble { animation: holo-bubble-in 0.4s var(--ease-out-soft) both; }
+/* Tail points at the head: from the right edge on phones, the left edge on desktop */
+.holo-bubble::after {
+  content: "";
+  position: absolute;
+  right: -0.6rem;
+  bottom: 0.6rem;
+  border: 0.3rem solid transparent;
+  border-left-color: rgb(125 211 252 / 0.45);
+}
+@media (min-width: 64rem) {
+  .holo-bubble::after {
+    right: auto;
+    left: -0.6rem;
+    border-left-color: transparent;
+    border-right-color: rgb(125 211 252 / 0.45);
+  }
+}
+@keyframes holo-bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+}
 /* The wave sweep steps aside while the full hologram is shown */
 .hero-scanwave { transition: opacity 0.5s; }
 .hero-reveal-frame[data-tech] .hero-scanwave { opacity: 0; }
