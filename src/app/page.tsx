@@ -8,6 +8,7 @@ import { Contact } from "@/components/sections/Contact";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { isPlaceholder } from "@/lib/utils";
+import { ScrollMarquee } from "@/components/motion/ScrollMotion";
 
 export default function Home() {
   const jsonLd = {
@@ -28,6 +29,7 @@ export default function Home() {
       <About />
       <Experience />
       <Projects />
+      <ScrollMarquee words={["AI", "RAG", "Chatbot", "Full-stack", "Next.js", "FastAPI", "Amazon Bedrock"]} />
       <Skills />
       <Achievements />
       <Contact />

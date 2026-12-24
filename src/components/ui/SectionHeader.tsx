@@ -28,7 +28,7 @@ export function SectionHeader({
           <span aria-hidden className={cn("h-px w-8", dark ? "bg-white/25" : "bg-line-strong")} />
           <span>{label}</span>
         </p>
-        <h2 className={cn("text-h2 font-bold", dark ? "text-white" : "text-navy-950")}>{title}</h2>
+        <h2 className={cn("title-mask text-h2 font-bold", dark ? "text-white" : "text-navy-950")}>{title}</h2>
       </div>
       {(description || aside) && (
         <div className="lg:col-span-4">

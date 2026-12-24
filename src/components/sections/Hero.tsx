@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { HeroReveal } from "./HeroReveal";
 import { HeroNetwork } from "./HeroNetwork";
 import { HeroScanWave } from "./HeroScanWave";
+import { Parallax } from "@/components/motion/ScrollMotion";
 import { RoleTyper } from "./RoleTyper";
 import { profile } from "@/data/profile";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -54,7 +55,7 @@ export function Hero() {
       <div aria-hidden className="hero-crosshairs pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="container-page pointer-events-none relative -mt-28 flex flex-col pb-12 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pt-24 lg:pb-10">
-        <div className="pointer-events-auto max-w-[44rem]">
+        <Parallax exitOnly fade speed={160} className="pointer-events-auto max-w-[44rem]">
           <Reveal>
             <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-950/60 py-1.5 pr-4 pl-2 font-mono text-xs text-white/80 backdrop-blur">
               <span className="relative flex size-2.5">
@@ -114,7 +115,7 @@ export function Hero() {
               <SocialLinks tone="dark" className="mt-2 sm:mt-0 sm:ml-2" />
             </div>
           </Reveal>
-        </div>
+        </Parallax>
 
         {/* Bottom row: stack + verified badges */}
         <Reveal delay={0.2} className="pointer-events-auto mt-12 flex flex-col gap-8 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">

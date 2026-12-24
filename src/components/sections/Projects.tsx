@@ -3,6 +3,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/utils";
+import { Parallax } from "@/components/motion/ScrollMotion";
 
 export function Projects() {
   return (
@@ -16,9 +17,11 @@ export function Projects() {
         />
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
           {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.08} className={cn(i % 2 === 1 && "md:mt-24")}>
-              <ProjectCard project={p} index={i} />
-            </Reveal>
+            <Parallax key={p.slug} speed={i % 2 === 1 ? 110 : 40} className={cn(i % 2 === 1 && "md:mt-24")}>
+              <Reveal delay={(i % 2) * 0.08}>
+                <ProjectCard project={p} index={i} />
+              </Reveal>
+            </Parallax>
           ))}
         </div>
       </div>

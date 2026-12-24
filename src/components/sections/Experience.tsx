@@ -1,3 +1,4 @@
+import { AngledSection } from "@/components/motion/ScrollMotion";
 import { experiences } from "@/data/experiences";
 import { Content } from "@/components/ui/Content";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,7 +9,7 @@ import { experienceTypeLabel } from "@/lib/labels";
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section-y bg-cloud">
+    <AngledSection id="experience" aria-labelledby="experience-title" className="section-y bg-cloud">
       <div className="container-page">
         <SectionHeader
           index="02"
@@ -88,7 +89,7 @@ export function Experience() {
           ))}
         </ol>
       </div>
-    </section>
+    </AngledSection>
   );
 }
 

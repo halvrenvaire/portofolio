@@ -1,3 +1,4 @@
+import { AngledSection } from "@/components/motion/ScrollMotion";
 import { ArrowUpRight } from "lucide-react";
 import { socials } from "@/data/socials";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -8,7 +9,7 @@ export function Contact() {
   // Main call to action: connect on LinkedIn.
   const linkedin = socials.find((s) => s.key === "linkedin" && s.href);
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-navy-950 text-white">
+    <AngledSection id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-navy-950 text-white">
       <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full bg-steel-500/20 blur-3xl" />
       <div aria-hidden className="bg-grid-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_60%)]" />
       <div className="container-page section-y relative">
@@ -81,6 +82,6 @@ export function Contact() {
           </ul>
         </Reveal>
       </div>
-    </section>
+    </AngledSection>
   );
 }

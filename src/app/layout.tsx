@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import { profile } from "@/data/profile";
 import { Navbar } from "@/components/layout/Navbar";
 import { Splash } from "@/components/layout/Splash";
+import { ScrollProgress } from "@/components/motion/ScrollMotion";
 import { Footer } from "@/components/layout/Footer";
 import { isPlaceholder } from "@/lib/utils";
 import "./globals.css";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip">
         <Splash />
+        <ScrollProgress />
         <a
           href="#main"
           className="sr-only z-[60] rounded-full bg-navy-950 px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
