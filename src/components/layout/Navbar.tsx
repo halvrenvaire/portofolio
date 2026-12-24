@@ -4,10 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { navItems, type NavId } from "@/data/navigation";
+import { socials } from "@/data/socials";
+import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+
+const OWNER_NAME = profile.fullName;
 
 export function Navbar() {
   const pathname = usePathname();
@@ -18,6 +22,7 @@ export function Navbar() {
   const [active, setActive] = useState<NavId>(isHome ? "home" : "projects");
   const reduce = useReducedMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,15 +58,15 @@ export function Navbar() {
     if (!open) return;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
+    // Move focus into the panel once it has started opening.
+    const focusTimer = setTimeout(() => closeButton.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         menuButton.current?.focus();
       }
       if (e.key === "Tab" && panel.current) {
-        const focusables = [menuButton.current, ...panel.current.querySelectorAll<HTMLElement>("a,button")].filter(
-          Boolean,
-        ) as HTMLElement[];
+        const focusables = [...panel.current.querySelectorAll<HTMLElement>("a,button")];
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) {
@@ -75,6 +80,7 @@ export function Navbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = overflow;
       window.removeEventListener("keydown", onKey);
     };
@@ -150,15 +156,22 @@ export function Navbar() {
             ref={menuButton}
             type="button"
             className={cn(
-              "-mr-2 grid size-11 place-items-center rounded-full transition-colors lg:hidden",
-              overDark ? "text-white hover:bg-white/10" : "text-navy-950 hover:bg-cloud",
+              "group inline-flex h-10 items-center gap-3 rounded-lg border px-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors lg:hidden",
+              overDark
+                ? "border-white/25 text-white hover:border-white/60 hover:bg-white/5"
+                : "border-line-strong text-navy-950 hover:border-navy-950",
             )}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Tutup menu" : "Buka menu"}
-            onClick={() => setOpen((v) => !v)}
+            aria-label="Buka menu"
+            onClick={() => setOpen(true)}
           >
-            {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
+            Menu
+            <span aria-hidden className="flex w-4 flex-col gap-[3px]">
+              <span className="h-px w-full bg-current" />
+              <span className="h-px w-2/3 bg-current transition-all duration-300 group-hover:w-full" />
+              <span className="h-px w-full bg-current" />
+            </span>
           </button>
         </div>
       </nav>
@@ -167,42 +180,120 @@ export function Navbar() {
       {/* Rendered outside <header>: its backdrop-filter would otherwise trap this fixed panel. */}
       <AnimatePresence>
         {open && (
-          <motion.div
-            ref={panel}
-            id="mobile-menu"
-            className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto bg-white lg:hidden"
-            initial={reduce ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="container-page flex min-h-full flex-col pt-6 pb-10">
-              <p className="label-mono mb-3 text-slate-500">Navigasi</p>
-              <ul className="divide-y divide-line border-y border-line">
-                {navItems.map((item, i) => {
-                  const isActive = current === item.id;
-                  return (
-                    <li key={item.id}>
-                      <Link
-                        href={href(item.id)}
-                        onClick={() => setOpen(false)}
-                        aria-current={isActive ? "true" : undefined}
-                        className={cn(
-                          "flex min-h-14 items-center justify-between font-display text-2xl font-semibold tracking-tight",
-                          isActive ? "text-navy-950" : "text-navy-950/60",
-                        )}
+          <>
+            {/* Dimmed, blurred page behind the menu; tapping it closes the menu */}
+            <motion.div
+              aria-hidden
+              className="fixed inset-0 z-[65] bg-navy-950/40 backdrop-blur-sm lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduce ? 0 : 0.6 }}
+              onClick={() => setOpen(false)}
+            />
+            <motion.div
+              ref={panel}
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu navigasi"
+              className="theme-base fixed inset-x-3 top-3 z-[70] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#070d1c]/95 text-white shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl sm:inset-x-auto sm:left-1/2 sm:w-[36rem] sm:-translate-x-1/2 lg:hidden"
+              initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0 round 1rem)", opacity: 0.6 }}
+              animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0 round 1rem)", opacity: 1 }}
+              exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0 round 1rem)", opacity: 0.6 }}
+              transition={{ duration: reduce ? 0 : 0.75, ease: [0.65, 0, 0.35, 1] }}
+            >
+              {/* soft glow inside the panel */}
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(60%_80%_at_50%_100%,rgb(57_118_185/0.28),transparent_70%)]" />
+
+              <div className="relative flex items-center justify-between gap-3 p-4">
+                <button
+                  ref={closeButton}
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    menuButton.current?.focus();
+                  }}
+                  className="inline-flex h-10 items-center gap-3 rounded-lg border border-white/25 px-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:border-white/60 hover:bg-white/5"
+                >
+                  Tutup
+                  <span aria-hidden className="relative block size-3.5">
+                    <span className="absolute top-1/2 left-0 h-px w-full rotate-45 bg-current" />
+                    <span className="absolute top-1/2 left-0 h-px w-full -rotate-45 bg-current" />
+                  </span>
+                </button>
+                <Logo tone="dark" />
+                <Link
+                  href={href("contact")}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 px-3 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:border-white/50"
+                >
+                  <Mail aria-hidden className="size-3.5" />
+                  <span className="hidden min-[380px]:inline">Kontak</span>
+                </Link>
+              </div>
+
+              <nav aria-label="Navigasi" className="relative px-4 pt-6 pb-10">
+                <ul className="flex flex-col items-center gap-1">
+                  {navItems.map((item, i) => {
+                    const isActive = current === item.id;
+                    return (
+                      <motion.li
+                        key={item.id}
+                        initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        exit={reduce ? undefined : { opacity: 0, y: -8, filter: "blur(6px)", transition: { duration: 0.25 } }}
+                        transition={{ duration: 0.7, delay: reduce ? 0 : 0.28 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        {item.label}
-                        <span className={cn("font-mono text-xs", isActive ? "text-steel-500" : "text-slate-500")}>
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </motion.div>
+                        <Link
+                          href={href(item.id)}
+                          onClick={() => setOpen(false)}
+                          aria-current={isActive ? "true" : undefined}
+                          className={cn(
+                            "group relative inline-flex min-h-12 items-center gap-3 px-2 font-display text-[clamp(1.75rem,1.4rem+2vw,2.25rem)] font-semibold tracking-[-0.02em] transition-colors",
+                            isActive ? "text-white" : "text-white/55 hover:text-white",
+                          )}
+                        >
+                          <span className={cn("font-mono text-[0.65rem] tracking-normal", isActive ? "text-steel-400" : "text-white/35")}>
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          {item.label}
+                        </Link>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <motion.div
+                className="relative mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-4 font-mono text-[0.7rem] tracking-[0.12em] uppercase"
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: reduce ? 0 : 0.7 }}
+              >
+                <ul className="flex gap-5">
+                  {socials
+                    .filter((so) => so.href)
+                    .map((so) => (
+                      <li key={so.key}>
+                        <a
+                          href={so.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-1 text-white/75 transition-colors hover:text-white"
+                        >
+                          {so.label}
+                          <ArrowUpRight aria-hidden className="size-3" />
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+                <span className="text-white/45">
+                  © {OWNER_NAME} {new Date().getFullYear()}
+                </span>
+              </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
