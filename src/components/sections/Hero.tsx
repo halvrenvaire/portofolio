@@ -12,7 +12,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 /** Verified proof points shown under the headline. */
 const highlights = ["Magang Pelindo Multi Terminal", "Juara 1 MAIN Hackathon 2026", "Maritime Tech · live"];
 /** Technologies used in the owner's own repositories. */
-const stack = ["Python", "FastAPI", "Next.js", "PostgreSQL", "Amazon Bedrock"];
+const stack = ["Amazon Bedrock", "RAG", "Python", "FastAPI", "Next.js"];
 const badges = [
   { title: "Juara 1 · MAIN Hackathon 2026", sub: "AMIGA Robot Admin" },
   { title: "Maritime Tech", sub: "Live · 67 pelabuhan" },

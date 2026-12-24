@@ -12,8 +12,8 @@ export function Skills() {
           tone="dark"
           index="04"
           label="Keahlian & Teknologi"
-          title={<span id="skills-title">Teknologi yang saya gunakan.</span>}
-          description="Dikelompokkan per bidang, berdasarkan apa yang benar-benar saya gunakan dalam proyek, tanpa persentase atau penilaian diri."
+          title={<span id="skills-title">Teknologi yang saya pakai.</span>}
+          description="Berdasarkan proyek yang sudah saya kerjakan."
         />
         <div className="grid overflow-hidden rounded-[var(--radius-card)] border border-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((g, i) => (

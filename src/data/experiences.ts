@@ -11,8 +11,8 @@ export const experiences: Experience[] = [
     period: "2026 – Sekarang",
     location: "Universitas Satya Terra Bhinneka",
     description:
-      "Saya baru bergabung dengan Divisi Riset dan Teknologi di himpunan mahasiswa Informatika. Sejauh ini, peran saya adalah mengikuti rapat divisi dan pembahasan program kerja.",
-    responsibilities: ["Mengikuti rapat divisi.", "Membahas dan merencanakan program kerja divisi."],
+      "Anggota Divisi Riset dan Teknologi di himpunan mahasiswa Informatika.",
+    responsibilities: ["Mengikuti rapat divisi.", "Merencanakan program kerja divisi."],
     achievements: [],
   },
   {
@@ -24,13 +24,13 @@ export const experiences: Experience[] = [
     period: "Januari 2025 – Maret 2025",
     location: "Kantor Pusat, Medan",
     description:
-      "Magang di divisi IT Support Subholding Pelindo Multi Terminal, subholding Pelindo yang mengelola terminal multipurpose.",
+      "Magang di divisi IT Support Pelindo Multi Terminal.",
     responsibilities: [
-      "Mengoperasikan komputer dan aplikasi perkantoran untuk mendukung operasional kantor sehari-hari.",
-      "Mengarsipkan dokumen secara rapi dan teratur.",
-      "Membantu pekerjaan administratif di unit kerja.",
+      "Mengoperasikan komputer dan aplikasi perkantoran.",
+      "Mengarsipkan dokumen.",
+      "Membantu pekerjaan administratif.",
     ],
-    achievements: ["Menyelesaikan magang dengan predikat \"Baik Sekali\" dan nilai rata-rata 93,5."],
+    achievements: ["Predikat \"Baik Sekali\" dengan nilai 93,5."],
     skills: ["IT Support", "Microsoft Office", "Administrasi dokumen"],
   },
 ];

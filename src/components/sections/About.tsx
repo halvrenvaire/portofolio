@@ -8,7 +8,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y border-t border-line">
       <div className="container-page">
-        <SectionHeader index="01" label="Tentang" title={<span id="about-title">Pembelajar yang terus membangun lewat proyek nyata.</span>} />
+        <SectionHeader index="01" label="Tentang" title={<span id="about-title">Belajar AI lewat proyek nyata.</span>} />
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
@@ -52,7 +52,7 @@ export function About() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-slate-500">Bidang yang diminati dan sedang aktif dipelajari, bukan klaim keahlian.</p>
+                <p className="mt-3 text-xs text-slate-500">Bidang yang sedang saya pelajari.</p>
               </Row>
               <Row term="Perjalanan">
                 <ol className="space-y-3">

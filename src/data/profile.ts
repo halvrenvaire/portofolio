@@ -9,11 +9,10 @@ export const profile: Profile = {
   fullName: "Ishak Halawa",
   shortName: "ishak",
   initials: "IH",
-  role: "Mahasiswa Informatika",
-  positioning: ["Mahasiswa Informatika", "Calon Profesional IT", "Penggiat Teknologi"],
-  headline: "Mahasiswa Informatika yang Membangun Solusi Berbasis Teknologi.",
-  intro:
-    "Saya mahasiswa Informatika yang antusias pada teknologi dan pengembangan perangkat lunak, serta senang membangun solusi digital yang bermanfaat melalui pembelajaran berkelanjutan dan pengalaman praktis.",
+  role: "Calon Profesional AI",
+  positioning: ["Calon Profesional AI", "Mahasiswa Informatika", "Pembangun Aplikasi AI"],
+  headline: "Mahasiswa Informatika yang Membangun Solusi Berbasis AI.",
+  intro: "Mahasiswa Informatika yang fokus menjadi profesional AI. Saya membangun aplikasi web yang memanfaatkan AI untuk menyelesaikan masalah nyata.",
   location: "Medan, Indonesia",
   availability: "Terbuka untuk kesempatan magang",
   // Hero images: hovering reveals `tech` in a circle under the cursor; Tech mode shows all of it.
@@ -28,10 +27,10 @@ export const profile: Profile = {
     available: false,
   },
   about: {
-    lead: "Saya senang mengubah masalah nyata menjadi perangkat lunak yang berfungsi, dan saya belajar paling baik dengan membangun, menguji, serta mendokumentasikan hasil karya saya.",
+    lead: "Saya belajar AI dengan cara membangun: dari ide, jadi aplikasi yang benar-benar berjalan.",
     paragraphs: [
-      "Saya Ishak, mahasiswa tahun pertama Program Studi Informatika di Universitas Satya Terra Bhinneka, Medan. Sebelumnya, saya menempuh pendidikan Teknik Komputer dan Jaringan (TKJ) di SMK Methodist 8 Medan dan menyelesaikan magang di bidang IT Support di Pelindo Multi Terminal.",
-      "Sejak itu, saya membangun aplikasi full-stack yang memadukan pengembangan web dengan layanan AI, melalui hackathon, bootcamp, dan proyek pribadi, sekaligus mendokumentasikan cara aplikasi tersebut dirancang dan diuji.",
+      "Saya Ishak, mahasiswa tahun pertama Informatika di Universitas Satya Terra Bhinneka, Medan. Latar belakang saya TKJ di SMK Methodist 8 Medan dan magang IT Support di Pelindo Multi Terminal.",
+      "Kini saya fokus pada AI: membangun aplikasi dengan chatbot, RAG, dan layanan seperti Amazon Bedrock lewat hackathon, bootcamp, dan proyek pribadi.",
     ],
     education: [
       {
@@ -47,18 +46,18 @@ export const profile: Profile = {
       },
     ],
     interests: [
-      "Pengembangan Perangkat Lunak",
+      "Kecerdasan Buatan (AI)",
+      "Chatbot & RAG",
       "Pengembangan Web",
-      "Infrastruktur TI & Administrasi Sistem",
+      "Infrastruktur TI",
       "Jaringan Komputer",
       "Keamanan Siber",
-      "Integrasi AI",
     ],
     journey: [
-      { year: "2025", text: "Magang IT Support di Pelindo Multi Terminal (SPMT), Januari hingga Maret." },
-      { year: "2026", text: "Memulai studi S1 Informatika di Universitas Satya Terra Bhinneka dan bergabung dengan FOIS." },
-      { year: "2026", text: "Meraih Juara 1 MAIN Hackathon 2026 bersama Tim 11 melalui AMIGA Robot Admin." },
-      { year: "2026", text: "Membangun KelanaAI dalam MAIN Bootcamp Fase 2, serta Maritime Tech sebagai proyek mandiri." },
+      { year: "2025", text: "Magang IT Support di Pelindo Multi Terminal." },
+      { year: "2026", text: "Kuliah Informatika di USTB dan bergabung dengan FOIS." },
+      { year: "2026", text: "Juara 1 MAIN Hackathon 2026 bersama Tim 11." },
+      { year: "2026", text: "Membangun KelanaAI dan Maritime Tech." },
     ],
   },
   // Replace with the final domain after deploying to Vercel.

@@ -8,6 +8,6 @@ export const achievements: Achievement[] = [
     issuer: "MAIN",
     date: "2026",
     type: "Award",
-    note: "Tim kami meraih Juara 1 melalui AMIGA Robot Admin.",
+    note: "Lewat proyek AMIGA Robot Admin.",
   },
 ];

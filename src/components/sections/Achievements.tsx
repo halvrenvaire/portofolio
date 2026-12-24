@@ -13,8 +13,8 @@ export function Achievements() {
         <SectionHeader
           index="05"
           label="Pencapaian"
-          title={<span id="achievements-title">Penghargaan, program, dan pencapaian.</span>}
-          description="Setiap entri ditautkan ke sumber verifikasi jika tersedia."
+          title={<span id="achievements-title">Pencapaian.</span>}
+          description="Hasil yang bisa diverifikasi."
         />
         <ul className="border-t border-line">
           {achievements.map((a, i) => (

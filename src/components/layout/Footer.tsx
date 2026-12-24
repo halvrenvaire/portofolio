@@ -42,7 +42,7 @@ export function Footer() {
           <p>
             © {year} {owner}. Hak cipta dilindungi.
           </p>
-          <p>Tunjukkan karya. Jelaskan prosesnya. Buktikan dampaknya.</p>
+          <p>Bangun. Uji. Tunjukkan hasilnya.</p>
         </div>
       </div>
     </footer>

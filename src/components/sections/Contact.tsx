@@ -22,7 +22,7 @@ export function Contact() {
             Mari Membangun Sesuatu yang <span className="text-steel-400">Bermakna.</span>
           </h2>
           <p className="mt-6 max-w-xl text-lead text-white/65">
-            Terbuka untuk kesempatan magang, kolaborasi, dan diskusi seputar teknologi. Cara terbaik untuk menghubungi saya adalah melalui LinkedIn.
+            Terbuka untuk magang, kolaborasi, dan diskusi seputar AI. Hubungi saya lewat LinkedIn.
           </p>
         </Reveal>
 

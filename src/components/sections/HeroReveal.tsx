@@ -69,6 +69,7 @@ export function HeroReveal({
   return (
     <div
       ref={frame}
+      data-tech={tech || undefined}
       className={cn("hero-reveal-frame relative size-full select-none overflow-hidden", className)}
       style={{ "--mx": "50%", "--my": "40%", "--r": spotOn ? `${SPOT}px` : "0px" } as React.CSSProperties}
       onPointerEnter={(e) => {
@@ -134,14 +135,21 @@ export function HeroReveal({
           tech ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0",
         )}
       >
-        {visual.tech ? (
-          <Image src={visual.tech.src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition }} />
-        ) : (
-          <StandInTech />
-        )}
+        {/* Floating hologram: the image bobs gently with a flicker, scanlines and a projector glow */}
+        <div className={cn("absolute inset-0", tech && "holo-float")}>
+          {visual.tech ? (
+            <Image src={visual.tech.src} alt="" fill sizes={sizes} className="scale-[1.06] object-cover" style={{ objectPosition }} />
+          ) : (
+            <StandInTech />
+          )}
+        </div>
+        {tech && <div className="holo-scanlines pointer-events-none absolute inset-0" />}
       </div>
 
       {overlay}
+
+      {/* Projector light rising from below, drawn above the blend gradients */}
+      {tech && <div aria-hidden className="holo-beam pointer-events-none absolute inset-x-0 bottom-0 h-3/5" />}
 
       {/* Ring tracing the spotlight edge */}
       <span

@@ -13,8 +13,8 @@ export function Experience() {
         <SectionHeader
           index="02"
           label="Pengalaman"
-          title={<span id="experience-title">Pengalaman magang dan organisasi.</span>}
-          description="Tempat saya menerapkan apa yang saya pelajari, bersama tim dan dengan tanggung jawab nyata."
+          title={<span id="experience-title">Pengalaman.</span>}
+          description="Magang dan organisasi."
         />
 
         <ol className="relative">

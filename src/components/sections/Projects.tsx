@@ -11,8 +11,8 @@ export function Projects() {
         <SectionHeader
           index="03"
           label="Karya pilihan"
-          title={<span id="projects-title">Proyek yang didokumentasikan sebagai studi kasus.</span>}
-          description="Setiap proyek menjelaskan masalah, peran saya, arsitektur, dan pelajaran yang didapat, dengan memisahkan kontribusi pribadi dari kerja tim."
+          title={<span id="projects-title">Proyek pilihan.</span>}
+          description="Masalah, peran saya, dan hasilnya. Kontribusi pribadi dipisahkan dari kerja tim."
         />
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
           {projects.map((p, i) => (
